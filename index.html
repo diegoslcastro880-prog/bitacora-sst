@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112942">
+<title>Bitácora SST · Hallazgos de obra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#ffca49"/><g stroke="#112942" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 24v-2q0-8 8-10m6 0q8 2 8 10v2M17 18l-1-7q4-2 8 0l-1 7M8 24h24v4H8z"/></g></svg>
+    <span>Bitácora <b>SST</b></span>
+  </div>
+  <nav aria-label="Principal"><button id="listTab" aria-pressed="true"><i data-icon="board"></i>Hallazgos</button><button id="reportTab" aria-pressed="false"><i data-icon="chart"></i>Informe</button></nav>
+  <div class="end">
+    <button id="space" aria-haspopup="dialog"></button>
+    <button id="help" title="Ayuda y copias de seguridad" aria-label="Ayuda y copias de seguridad"><i data-icon="help"></i></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div id="problem" hidden role="alert"></div>
+  <div class="head">
+    <div><h1 id="heading">Hallazgos de obra</h1><div class="today" id="day"></div></div>
+    <div class="actions">
+      <button id="export" class="btn"><i data-icon="download"></i>Exportar</button>
+      <button id="create" class="btn primary"><i data-icon="plus"></i>Nuevo hallazgo</button>
+      <button id="print" class="btn primary" hidden><i data-icon="print"></i>Imprimir informe</button>
+    </div>
+  </div>
+  <div id="summary" class="summary" aria-label="Resumen por estado"></div>
+  <section class="sheet" id="register" aria-label="Listado de hallazgos">
+    <div class="filters">
+      <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Buscar hallazgo o responsable" aria-label="Buscar hallazgo o responsable" maxlength="140"></label>
+      <label class="picker"><i data-icon="building"></i><select id="site" aria-label="Filtrar por obra"></select></label>
+      <label class="picker"><i data-icon="flag"></i><select id="priority" aria-label="Filtrar por prioridad"><option value="">Prioridad</option><option>Alta</option><option>Media</option><option>Baja</option></select></label>
+      <label class="picker"><i data-icon="filter"></i><select id="state" aria-label="Filtrar por estado"><option value="">Estado</option><option>Abierto</option><option>En curso</option><option>En plazo</option><option>Vencido</option><option>Cerrado</option></select></label>
+    </div>
+    <div id="filterNote" hidden></div>
+    <table><thead><tr><th>Hallazgo</th><th>Obra y ubicación</th><th>Responsable</th><th>Prioridad</th><th>Fecha límite</th><th>Estado</th><th aria-label="Detalles"></th></tr></thead><tbody id="rows"></tbody></table>
+    <div id="empty" hidden></div>
+    <div id="pager" hidden></div>
+  </section>
+  <section id="report" hidden aria-label="Informe de seguimiento"></section>
+  <footer><span><i data-icon="device"></i><span id="storage"></span></span><button id="backups" class="link">Copias de seguridad</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<input hidden id="restore" type="file" accept="application/json,.json">
+<div id="toast" role="status" hidden></div>
+<script src="model.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
